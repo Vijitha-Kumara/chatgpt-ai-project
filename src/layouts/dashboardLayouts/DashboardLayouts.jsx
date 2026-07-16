@@ -1,25 +1,28 @@
 import React from "react";
 import "./dashboardLayouts.css";
+import { useAuth } from "@clerk/react";
+import { useEffect } from "react";
+import { useNavigate, Outlet } from "react-router-dom";
+import ChatList from "../../components/chatList/ChatList";
 
 const DashboardLayouts = () => {
-  const [useId,isLoggedIn] = useAuth();
-  const  navigate = userNavigation();
+  const { isLoaded, isSignedIn, userId, sessionId, getToken } = useAuth();
+  const navigate = useNavigate();
 
-   useEffect(() => {
-    if (isLoggedIn && useId) {
-      navigate("/sin-in");
-      
+  useEffect(() => {
+    if (isLoaded && !userId) {
+      navigate("/sign-in");
     }
-  }, [isLoggedIn, useId, navigate ]);
- 
-    if (!isLoggedIn) {
-    return <div>Loading...</div>;
-  }
+  }, [isLoaded, userId, navigate]);
+
+  if (!isLoaded) return "Loading...";
 
   return (
-    <div className="dashboard-layout">
-      <div className="menu">MENU</div>
-      <div className="content">content</div>
+    <div className="dashboardLayout">
+      <div className="menu"><ChatList/></div>
+      <div className="content">
+        <Outlet />
+      </div>
     </div>
   );
 };

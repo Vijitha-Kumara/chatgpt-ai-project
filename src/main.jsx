@@ -35,16 +35,16 @@ const router = createBrowserRouter([
       },
       {
         element: <DashboardLayouts />,
-        children: [{
-          path: '/dashboard',
-          element: <DashboardPage />,
-
-        },
-        {
-          path: '/dashboard/chat/:id',
-          element: <ChatPage />,
-        }
-      ] 
+          children: [
+          {
+            path: "/dashboard",
+            element: <DashboardPage />,
+          },
+          {
+            path: "/dashboard/chats/:id",
+            element: <ChatPage />,
+          },
+        ],
       }
      ]
 

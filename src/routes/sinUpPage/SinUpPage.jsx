@@ -5,7 +5,7 @@ import {
 const SinUpPage = () => {
   return (
     <div className="sinUpPage">
-      <SignUp path="/sign-up" />
+      <SignUp path="/sign-up" forceRedirectUrl="/dashboard" />
     </div>
   )
 }

@@ -15,7 +15,7 @@ const HomePage = () => {
             Experience the next generation of AI that helps you write, code,
             brainstorm, and solve problems in seconds—anytime, anywhere.
           </h3>
-          <Link to="/dashboard">Get Start</Link>
+             <Link to="/dashboard">Get Started</Link>
         </div>
         <div className="right">
           <div className="imgContainer">
