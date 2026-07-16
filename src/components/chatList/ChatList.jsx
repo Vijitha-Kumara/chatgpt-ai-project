@@ -1,4 +1,4 @@
-import "./ .css";
+import "./chatList .css";
 import { Link } from "react-router-dom";
 const ChatList = () => {
   return (
