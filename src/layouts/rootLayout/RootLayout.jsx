@@ -13,7 +13,7 @@ const RootLayout = () => {
     <div className="rootLayout">
       <header>
         <Link to="/" className="brand">
-          <img src="logo.png" alt="AI logo" className="logo" />
+          <img src="/logo.png" alt="AI logo" className="logo" />
           <span className="github-text">AI</span>
         </Link>
         <div className="authButtons">
